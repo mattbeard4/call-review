@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blueprint Call Review | No Fluff Program</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #0f0f0f 100%);
+      padding: 40px 20px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      padding: 2px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge-inner {
+      background: #0f0f0f;
+      padding: 8px 24px;
+      border-radius: 6px;
+    }
+
+    .badge-text {
+      color: #00d4ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 8px 0;
+      letter-spacing: -1px;
+    }
+
+    .version {
+      color: #6b7280;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(145deg, #1e1e2f 0%, #16162a 100%);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-coaching {
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      box-shadow: 0 4px 30px rgba(0, 212, 255, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card-header-with-score {
+      justify-content: space-between;
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #7c3aed, #00d4ff);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .section-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .section-number.green {
+      background: #10b981;
+    }
+
+    .section-number.orange {
+      background: #f59e0b;
+    }
+
+    .section-number.red {
+      background: #ef4444;
+    }
+
+    .section-number.blue {
+      background: #3b82f6;
+    }
+
+    .section-number.gradient {
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+    }
+
+    .card-title {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .score-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .score-badge.perfect {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+
+    .score-badge.warning {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+    }
+
+    .score-badge.danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(124, 58, 237, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    select option {
+      background: #1e1e2f;
+      color: #ffffff;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    /* Checkboxes */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .checkbox-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .checkbox-item.checked {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .checkbox-item.checked.blue {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .checkbox-item input {
+      display: none;
+    }
+
+    .checkbox-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .checkbox-item.checked .checkbox-box {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .checkbox-item.checked.blue .checkbox-box {
+      background: #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    .checkbox-box svg {
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .checkbox-item.checked .checkbox-box svg {
+      opacity: 1;
+    }
+
+    .checkbox-label {
+      color: #d1d5db;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .checkbox-item.checked .checkbox-label {
+      color: #10b981;
+    }
+
+    .checkbox-item.checked.blue .checkbox-label {
+      color: #3b82f6;
+    }
+
+    .checkbox-desc {
+      color: #6b7280;
+      font-size: 13px;
+      margin-left: 8px;
+    }
+
+    /* Radio Buttons (Phase) */
+    .phase-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phase-item {
+      flex: 1;
+      min-width: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s;
+    }
+
+    .phase-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .phase-item.selected {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border-color: #7c3aed;
+    }
+
+    .phase-item input {
+      display: none;
+    }
+
+    .phase-label {
+      color: #9ca3af;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .phase-item.selected .phase-label {
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      color: #6b7280;
+      font-size: 13px;
+      margin: -16px 0 20px 44px;
+    }
+
+    .section-subtitle span {
+      color: #9ca3af;
+    }
+
+    /* Objection Section */
+    .objection-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .objection-stack label {
+      display: block;
+      color: #d1d5db;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Deal Readiness */
+    .readiness-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .readiness-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    /* Coaching Note */
+    .coaching-box {
+      background: rgba(0, 212, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .coaching-prompt {
+      color: #00d4ff;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    /* Submit Button */
+    .submit-section {
+      margin-top: 30px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px 32px;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border: none;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-btn.success {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .footer-inner {
+      display: inline-flex;
+      gap: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px 32px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-item {
+      color: #6b7280;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-dot {
+      color: #374151;
+    }
+
+    /* Status Messages */
+    .status-message {
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-message.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-message.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">
+        <div class="badge-inner">
+          <span class="badge-text">NO FLUFF PROGRAM</span>
+        </div>
+      </div>
+      <h1>BLUEPRINT CALL REVIEW</h1>
+      <p class="version">VERSION 1.0</p>
+    </div>
+
+    <form id="reviewForm">
+      <!-- Call Info -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📞</div>
+          <h2 class="card-title">Call Info</h2>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="rep">Rep</label>
+            <select id="rep" name="rep" required>
+              <option value="">Select sales rep...</option>
+              <option value="Jacob Shaefer">Jacob Shaefer</option>
+              <option value="Yoshi Trujillo">Yoshi Trujillo</option>
+              <option value="Cynthia Fernandez">Cynthia Fernandez</option>
+              <!-- Add your reps here -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="outcome">Outcome</label>
+            <select id="outcome" name="outcome" required>
+              <option value="">Select outcome...</option>
+              <option value="Closed">Closed</option>
+              <option value="Set">Set</option>
+              <option value="No Set">No Set</option>
+              <option value="No Show">No Show</option>
+              <option value="Rescheduled">Rescheduled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="duration">Duration (minutes)</label>
+            <input type="text" id="duration" name="duration" placeholder="e.g. 32">
+          </div>
+        </div>
+      </div>
+
+      <!-- Structure Check -->
+      <div class="card">
+        <div class="card-header card-header-with-score">
+          <div class="card-header-left">
+            <div class="section-number green">1</div>
+            <h2 class="card-title">Structure Check</h2>
+          </div>
+          <div class="score-badge warning" id="structureScore">0/4</div>
+        </div>
+        <div class="checkbox-grid">
+          <label class="checkbox-item" data-group="structure">
+            <input type="checkbox" name="stayedInPhases" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span class="checkbox-label">Stayed inside call phases</span>
+          </label>
+          <label class="checkbox-item" data-group="structure">
+            <input type="checkbox" name="didntExplainEarly" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span class="checkbox-label">Didn't explain early</span>
+          </label>
+          <label class="checkbox-item" data-group="structure">
+            <input type="checkbox" name="didntFeatureDump" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span class="checkbox-label">Didn't feature dump</span>
+          </label>
+          <label class="checkbox-item" data-group="structure">
+            <input type="checkbox" name="controlledPacing" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span class="checkbox-label">Controlled pacing</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Phase Breakdown -->
+      <div class="card">
+        <div class="card-header">
+          <div class="section-number orange">2</div>
+          <h2 class="card-title">Phase Breakdown</h2>
+        </div>
+        <p class="section-subtitle">Where did the call lose structure? <span>(Pick ONE)</span></p>
+        <div class="phase-grid">
+          <label class="phase-item">
+            <input type="radio" name="phaseBreakdown" value="0-5 min">
+            <span class="phase-label">0–5 min</span>
+          </label>
+          <label class="phase-item">
+            <input type="radio" name="phaseBreakdown" value="5-15 min">
+            <span class="phase-label">5–15 min</span>
+          </label>
+          <label class="phase-item">
+            <input type="radio" name="phaseBreakdown" value="15-25 min">
+            <span class="phase-label">15–25 min</span>
+          </label>
+          <label class="phase-item">
+            <input type="radio" name="phaseBreakdown" value="25-35 min">
+            <span class="phase-label">25–35 min</span>
+          </label>
+          <label class="phase-item">
+            <input type="radio" name="phaseBreakdown" value="35-45 min">
+            <span class="phase-label">35–45 min</span>
+          </label>
+          <label class="phase-item">
+            <input type="radio" name="phaseBreakdown" value="N/A" checked>
+            <span class="phase-label">N/A</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Objection Handling -->
+      <div class="card">
+        <div class="card-header">
+          <div class="section-number red">3</div>
+          <h2 class="card-title">Objection Handling</h2>
+        </div>
+        <div class="objection-stack">
+          <div>
+            <label for="objection">What objection came up?</label>
+            <input type="text" id="objection" name="objection" placeholder="Price, timing, spouse, think about it...">
+          </div>
+          <div>
+            <label for="beliefToShift">Which belief needed to shift?</label>
+            <input type="text" id="beliefToShift" name="beliefToShift"
+              placeholder="What did they need to believe differently?">
+          </div>
+          <div>
+            <label for="diagnoseOrDefend">Did we diagnose or defend?</label>
+            <select id="diagnoseOrDefend" name="diagnoseOrDefend">
+              <option value="">Select...</option>
+              <option value="Diagnosed">Diagnosed (asked questions)</option>
+              <option value="Defended">Defended (justified)</option>
+              <option value="Mixed">Mixed</option>
+              <option value="N/A">N/A - No objection</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal Readiness Check -->
+      <div class="card">
+        <div class="card-header card-header-with-score">
+          <div class="card-header-left">
+            <div class="section-number blue">4</div>
+            <h2 class="card-title">Deal Readiness Check</h2>
+          </div>
+          <div class="score-badge danger" id="readinessScore">0/5 Ready</div>
+        </div>
+        <p class="section-subtitle">Which beliefs were established?</p>
+        <div class="readiness-stack">
+          <label class="checkbox-item blue" data-group="readiness">
+            <input type="checkbox" name="modelCaps" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="checkbox-label">Model caps out</span>
+              <span class="checkbox-desc">(understands ceiling of current approach)</span>
+            </div>
+          </label>
+          <label class="checkbox-item blue" data-group="readiness">
+            <input type="checkbox" name="relationships" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="checkbox-label">Relationships > volume</span>
+              <span class="checkbox-desc">(quality over quantity mindset)</span>
+            </div>
+          </label>
+          <label class="checkbox-item blue" data-group="readiness">
+            <input type="checkbox" name="system" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="checkbox-label">System > software</span>
+              <span class="checkbox-desc">(process matters more than tools)</span>
+            </div>
+          </label>
+          <label class="checkbox-item blue" data-group="readiness">
+            <input type="checkbox" name="execution" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="checkbox-label">Execution > info</span>
+              <span class="checkbox-desc">(doing beats knowing)</span>
+            </div>
+          </label>
+          <label class="checkbox-item blue" data-group="readiness">
+            <input type="checkbox" name="expectations" value="Yes">
+            <div class="checkbox-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="checkbox-label">Expectations realistic</span>
+              <span class="checkbox-desc">(no magic pill mentality)</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Coaching Note -->
+      <div class="card card-coaching">
+        <div class="card-header">
+          <div class="section-number gradient">5</div>
+          <h2 class="card-title">One Coaching Note</h2>
+        </div>
+        <div class="coaching-box">
+          <p class="coaching-prompt">"If you do nothing else next call, do this differently:"</p>
+          <textarea id="coachingNote" name="coachingNote" placeholder="One specific, actionable change..."></textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-section">
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Review</button>
+        <div class="status-message" id="statusMessage"></div>
+      </div>
+    </form>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-inner">
+        <span class="footer-item">Focused</span>
+        <span class="footer-dot">•</span>
+        <span class="footer-item">Non-Overwhelming</span>
+        <span class="footer-dot">•</span>
+        <span class="footer-item">Behavior-Changing</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // CONFIGURATION - UPDATE THIS WITH YOUR URL
+    // ============================================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxk1k8xMyphw9g8ydwIm52VJCvqruSStFFSFOwDlwCI7V95RKO-ieaUQIIy3ZJSzn57/exec';
+    // ============================================
+
+    // Set today's date as default
+    document.getElementById('date').valueAsDate = new Date();
+
+    // Checkbox toggle functionality
+    document.querySelectorAll('.checkbox-item').forEach(item => {
+      item.addEventListener('click', function (e) {
+        if (e.target.tagName === 'INPUT') return;
+        e.preventDefault();
+        const checkbox = this.querySelector('input[type="checkbox"]');
+        checkbox.checked = !checkbox.checked;
+        this.classList.toggle('checked', checkbox.checked);
+        updateScores();
+      });
+
+      // Initialize state
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (checkbox && checkbox.checked) {
+        item.classList.add('checked');
+      }
+    });
+
+    // Radio button toggle functionality
+    document.querySelectorAll('.phase-item').forEach(item => {
+      item.addEventListener('click', function () {
+        document.querySelectorAll('.phase-item').forEach(p => p.classList.remove('selected'));
+        this.classList.add('selected');
+        this.querySelector('input').checked = true;
+      });
+
+      // Initialize N/A as selected
+      if (item.querySelector('input').checked) {
+        item.classList.add('selected');
+      }
+    });
+
+    // Update score badges
+    function updateScores() {
+      // Structure score
+      const structureChecks = document.querySelectorAll('[data-group="structure"] input:checked').length;
+      const structureBadge = document.getElementById('structureScore');
+      structureBadge.textContent = `${structureChecks}/4`;
+      structureBadge.className = `score-badge ${structureChecks === 4 ? 'perfect' : 'warning'}`;
+
+      // Readiness score
+      const readinessChecks = document.querySelectorAll('[data-group="readiness"] input:checked').length;
+      const readinessBadge = document.getElementById('readinessScore');
+      readinessBadge.textContent = `${readinessChecks}/5 Ready`;
+      readinessBadge.className = `score-badge ${readinessChecks === 5 ? 'perfect' : 'danger'}`;
+    }
+
+    // Form submission
+    document.getElementById('reviewForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      const statusMessage = document.getElementById('statusMessage');
+
+      // Disable button and show loading
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      statusMessage.className = 'status-message';
+      statusMessage.style.display = 'none';
+
+      // Gather form data
+      const formData = {
+        timestamp: new Date().toISOString(),
+        rep: document.getElementById('rep').value,
+        date: document.getElementById('date').value,
+        outcome: document.getElementById('outcome').value,
+        duration: document.getElementById('duration').value,
+        stayedInPhases: document.querySelector('[name="stayedInPhases"]').checked ? 'Yes' : 'No',
+        didntExplainEarly: document.querySelector('[name="didntExplainEarly"]').checked ? 'Yes' : 'No',
+        didntFeatureDump: document.querySelector('[name="didntFeatureDump"]').checked ? 'Yes' : 'No',
+        controlledPacing: document.querySelector('[name="controlledPacing"]').checked ? 'Yes' : 'No',
+        structureScore: document.querySelectorAll('[data-group="structure"] input:checked').length + '/4',
+        phaseBreakdown: document.querySelector('[name="phaseBreakdown"]:checked')?.value || 'N/A',
+        objection: document.getElementById('objection').value,
+        beliefToShift: document.getElementById('beliefToShift').value,
+        diagnoseOrDefend: document.getElementById('diagnoseOrDefend').value,
+        modelCaps: document.querySelector('[name="modelCaps"]').checked ? 'Yes' : 'No',
+        relationships: document.querySelector('[name="relationships"]').checked ? 'Yes' : 'No',
+        system: document.querySelector('[name="system"]').checked ? 'Yes' : 'No',
+        execution: document.querySelector('[name="execution"]').checked ? 'Yes' : 'No',
+        expectations: document.querySelector('[name="expectations"]').checked ? 'Yes' : 'No',
+        readinessScore: document.querySelectorAll('[data-group="readiness"] input:checked').length + '/5',
+        coachingNote: document.getElementById('coachingNote').value
+      };
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        // Success (no-cors doesn't return response, so we assume success)
+        submitBtn.textContent = '✓ Submitted!';
+        submitBtn.classList.add('success');
+        statusMessage.textContent = 'Review submitted successfully!';
+        statusMessage.className = 'status-message success';
+
+        // Reset form after 2 seconds
+        setTimeout(() => {
+          document.getElementById('reviewForm').reset();
+          document.querySelectorAll('.checkbox-item').forEach(item => item.classList.remove('checked'));
+          document.querySelectorAll('.phase-item').forEach(item => item.classList.remove('selected'));
+          document.querySelector('.phase-item:last-child').classList.add('selected');
+          document.getElementById('date').valueAsDate = new Date();
+          updateScores();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Review';
+          submitBtn.classList.remove('success');
+          statusMessage.style.display = 'none';
+        }, 2000);
+
+      } catch (error) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Review';
+        statusMessage.textContent = 'Error submitting. Please try again.';
+        statusMessage.className = 'status-message error';
+        console.error('Submission error:', error);
+      }
+    });
+
+    // Initialize scores
+    updateScores();
+  </script>
+</body>
+
+</html>
